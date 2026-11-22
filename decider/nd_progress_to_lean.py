@@ -1705,6 +1705,15 @@ def _has_loop(node):
             and node['events'][-1][0] == 'loop')
 
 
+def _split_ex(p, M):
+    """`∃ m r, r < M ∧ p = M*m + r`.  The bound names must differ from the parameter `p`
+    (register 12 is called `m`, register 17 `r`), else `p` is captured; they are only
+    renamed when they clash, so all other output is unchanged."""
+    bm = 'q' if p == 'm' else 'm'
+    br = 's' if p == 'r' else 'r'
+    return f'∃ {bm} {br}, {br} < {M} ∧ {p} = {M}*{bm} + {br}'
+
+
 def _progress(cx):
     """The residue split, dispatching to the `res…` theorems."""
     N = cx.N
@@ -1724,8 +1733,8 @@ def _progress(cx):
         if M == 1:
             go(k + 1, rkey + [0], ind)
             return
-        lines.append(f'{ind}obtain ⟨{mnames[k]}, r{k}, hr{k}, rfl⟩ : ∃ m r, r < {M} ∧ '
-                     f'{pn[k]} = {M}*m + r := ⟨{pn[k]} / {M}, {pn[k]} % {M}, by omega, by omega⟩')
+        lines.append(f'{ind}obtain ⟨{mnames[k]}, r{k}, hr{k}, rfl⟩ : {_split_ex(pn[k], M)} := '
+                     f'⟨{pn[k]} / {M}, {pn[k]} % {M}, by omega, by omega⟩')
         lines.append(f'{ind}rcases (by omega : ' + ' ∨ '.join(f'r{k} = {r}' for r in range(M))
                      + ') with ' + ' | '.join(['rfl'] * M))
         for r in range(M):
@@ -1754,8 +1763,8 @@ def _progress(cx):
         go(k0 + 1, [0] * k0 + [r], '  ')
         out.append('\n'.join(lines) + '\n')
         lines = keep
-    lines.append(f'  obtain ⟨{mnames[k0]}, r{k0}, hr{k0}, rfl⟩ : ∃ m r, r < {M} ∧ '
-                 f'{pn[k0]} = {M}*m + r := ⟨{pn[k0]} / {M}, {pn[k0]} % {M}, by omega, by omega⟩')
+    lines.append(f'  obtain ⟨{mnames[k0]}, r{k0}, hr{k0}, rfl⟩ : {_split_ex(pn[k0], M)} := '
+                 f'⟨{pn[k0]} / {M}, {pn[k0]} % {M}, by omega, by omega⟩')
     lines.append(f'  rcases (by omega : ' + ' ∨ '.join(f'r{k0} = {r}' for r in range(M))
                  + ') with ' + ' | '.join(['rfl'] * M))
     for r in range(M):
