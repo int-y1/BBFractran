@@ -36,4 +36,7 @@ MBB(7) = 231.
 ## MBB(10,2)
 
 * `sz10x2_8647.txt` (Dec 1, 2026): Direct output from `rm20261114` using a modified `expand_tnf` and `USE_RESULTS={{7,231}}` (~132 core-hours).
-* `sz10x2_3354.txt` (Dec 1, 2026): After applying the "Power Limit Mod" decider. Only `GRAPH_PLM(9)` and `GRAPH_PDLM(12)` were used. PLM with higher limits didn't work. Also, PDLM didn't work.
+* `sz10x2_3354.txt` (Dec 1, 2026): After applying the "Power Limit Mod" decider. Only `GRAPH_PLM(9)` and `GRAPH_PLM(12)` were used.
+* No holdouts (Dec 1, 2026): After simulating all 3354 machines to halt. The champion `0+B_0+C_0+D_1-JE_1+F_1+G_0-HJ_0-I*_0-ED_0+A` took 13146374 steps to halt.
+
+MBB(10,2) = 13146374.
