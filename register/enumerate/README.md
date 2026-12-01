@@ -11,6 +11,7 @@ These commands will build and run the program.
 ./ac rm20261108
 ./ac rm20261113
 ./ac rm20261114
+./ac rm20261201
 ```
 
 The program will produce output here:
@@ -35,3 +36,8 @@ TODO: fill this in later.
 ## Explanation of `rm20261114`
 
 * Add multithreading.
+
+## Explanation of `rm20261201`
+
+* Simulate 20000000 steps to detect halting.
+* Remove `USE_RESULTS` (it's not that useful).
