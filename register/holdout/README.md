@@ -35,4 +35,5 @@ MBB(7) = 231.
 
 ## MBB(10,2)
 
-* `sz10x2_8647.txt` (Dec 1, 2026): Direct output from a modified `rm20261114`.
+* `sz10x2_8647.txt` (Dec 1, 2026): Direct output from `rm20261114` using a modified `expand_tnf` and `USE_RESULTS={{7,231}}` (~132 core-hours).
+* `sz10x2_3354.txt` (Dec 1, 2026): After applying the "Power Limit Mod" decider. Only `GRAPH_PLM(9)` and `GRAPH_PDLM(12)` were used. PLM with higher limits didn't work. Also, PDLM didn't work.
