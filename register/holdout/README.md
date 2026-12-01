@@ -32,3 +32,7 @@ MBB(7) = 231.
 * `sz9_6953075.zip` (Nov 15, 2026): Direct output from `rm20261114` using `USE_RESULTS={{7,231}}` (~641 core-hours). Uncompressed size is 291421044 bytes. For reference, `rm20261114` produced `sz8_11140.txt` in ~8.54 core-hours.
 * `sz9_247899.zip` (Nov 20, 2026): After applying the "1D Progress Certificates" decider with `boot_rfl=True`. Uncompressed size is 10374471 bytes. The 6705176 1DPC certificates took ~208 core-hours to generate, and ~6550 core-hours to verify in Lean 4.36.0-rc1. Lean used 1.92 GiB of RAM on the worst certificate (`0+B_1-IC_1+D_2-AE_3+F_0-CG_1-HD_2+A_3-G*`).
 * `sz9_18768.txt` (Nov 21, 2026): After applying the "N-Dimensional Progress Certificates" decider with `boot_rfl=True` and a time budget of 3600s. 103 machines exceeded the time budget. The 229131 NDPC certificates took ~116 core-hours to generate, and ~265 core-hours to verify in Lean 4.36.0-rc1. Lean used 4.95 GiB of RAM on the worst certificate (`0-IB_1+C_2+D_3-AE_2-FB_3+G_1-HE_0+F_3-C*`).
+
+## MBB(10,2)
+
+* `sz10x2_8647.txt` (Dec 1, 2026): Direct output from a modified `rm20261114`.
