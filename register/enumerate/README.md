@@ -27,17 +27,23 @@ TODO: fill this in later.
 ## Explanation of `rm20261108`
 
 * Get the top 100 champions.
+* Warning: `EXPAND_HOLDOUT` can cause the same holdout to appear twice.
 
 ## Explanation of `rm20261113`
 
 * Add a PDLM decider.
 * Improve champion tiebreaking.
+* Warning: `EXPAND_HOLDOUT` can cause the same holdout to appear twice.
 
 ## Explanation of `rm20261114`
 
 * Add multithreading.
+* Warning: `EXPAND_HOLDOUT` can cause the same holdout to appear twice.
 
 ## Explanation of `rm20261201`
 
 * Simulate 20000000 steps to detect halting.
 * Remove `USE_RESULTS` (it's not that useful).
+* Warning: `EXPAND_HOLDOUT` can cause the same holdout to appear twice.
+
+TODO: Try to implement `EXPAND_HOLDOUT` so that the same holdout doesn't appear twice.
