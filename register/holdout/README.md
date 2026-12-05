@@ -46,4 +46,6 @@ MBB(10,2) = 13146374.
 
 ## MBB(11,2)
 
-Coming soon. `rm20261201` should be able to enumerate this.
+* `sz11x2_67004.zip` (Dec 4, 2026): Direct output from `rm20261201` using a modified `expand_tnf` (~3190 core-hours). Uncompressed size is 3405643 bytes. For reference, `rm20261201` fully enumerated and solved MBB(10,2) in ~135 core-hours.
+  * Warning: There are 23410 distinct machines. The duplicates are caused by how `rm20261201` implemented `EXPAND_HOLDOUT`.
+* `sz11x2_23410.txt` (Dec 4, 2026): After removing duplicates.
